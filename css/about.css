@@ -1,0 +1,513 @@
+:root {
+    --paper: #f5f3ed;
+    --ink: #222420;
+    --orange: #fa6033;
+    --muted: #696a64;
+    --line: #d8d6cf;
+    --display: "Barlow Condensed", Impact, sans-serif;
+    --body: "DM Sans", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--body);
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.shell {
+    width: min(1760px, calc(100% - 10%));
+    margin-inline: auto;
+}
+
+.site-header {
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.brand-name {
+    font: 700 25px/1 var(--display);
+    letter-spacing: -.5px;
+}
+
+.brand-tag {
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2.8vw, 35px);
+    margin-left: auto;
+    font-size: 8px;
+}
+
+.main-nav a {
+    position: relative;
+    padding-block: 8px;
+    white-space: nowrap;
+}
+
+.main-nav a.is-current::after {
+    position: absolute;
+    right: 0;
+    bottom: 1px;
+    left: 0;
+    height: 2px;
+    background: var(--orange);
+    content: "";
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-button {
+    min-height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 15px;
+    font-size: 8px;
+    white-space: nowrap;
+}
+
+.header-button--orange { background: var(--orange); }
+.header-button--dark { color: #fff; background: var(--ink); }
+
+.about-intro {
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 15px 20px;
+    color: var(--paper);
+    background: var(--ink);
+}
+
+.about-intro h1 {
+    position: relative;
+    margin: 0;
+    padding-bottom: 12px;
+    font: 700 44px/.95 var(--display);
+    text-transform: uppercase;
+}
+
+.about-intro h1::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 38px;
+    height: 2px;
+    background: var(--orange);
+    content: "";
+}
+
+.about-intro p {
+    margin: 0 5% 0 0;
+    color: #c9c9c1;
+    font-size: 8px;
+    line-height: 1.7;
+}
+
+.trainers-section { padding-block: 28px 32px; }
+
+.section-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 16px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font: 700 30px/.95 var(--display);
+}
+
+.section-heading p {
+    width: 42%;
+    margin: 2px 6% 0 0;
+    color: var(--muted);
+    font-size: 7px;
+    line-height: 1.6;
+}
+
+.trainer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.trainer-card { min-width: 0; }
+
+.trainer-card > img {
+    width: 100%;
+    aspect-ratio: 1.56;
+    display: block;
+    object-fit: cover;
+    object-position: center 35%;
+    background: #d9d4c8;
+}
+
+.trainer-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 9px;
+}
+
+.trainer-title h3 {
+    overflow: hidden;
+    margin: 0;
+    font: 600 18px/1 var(--display);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.trainer-title span {
+    color: var(--orange);
+    font-size: 6px;
+}
+
+.trainer-card > p {
+    max-width: 95%;
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 7px;
+    line-height: 1.6;
+}
+
+.training-types {
+    padding-block: 30px 42px;
+    background: var(--orange);
+}
+
+.training-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 20px;
+}
+
+.training-heading h2 {
+    margin: 0;
+    font: 700 36px/.95 var(--display);
+}
+
+.training-heading > p {
+    width: 230px;
+    margin: 4px 5% 0 0;
+    font-size: 7px;
+    line-height: 1.6;
+}
+
+.training-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.training-type {
+    padding-top: 12px;
+    border-top: 1px solid rgba(34, 36, 32, .35);
+}
+
+.training-number {
+    margin: 0 0 8px;
+    font: 600 34px/.95 var(--display);
+}
+
+.training-type h3 {
+    margin: 0 0 10px;
+    font: 600 16px/1 var(--display);
+}
+
+.training-type > p:last-child {
+    max-width: 250px;
+    margin: 0;
+    font-size: 7px;
+    line-height: 1.6;
+}
+
+.packages-section { padding-block: 32px 38px; }
+
+.packages-heading { margin-bottom: 20px; }
+
+.packages-heading h2 { font-size: 34px; }
+
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.package-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    border: 1px solid var(--line);
+    background: transparent;
+}
+
+.package-card--featured {
+    border-color: var(--ink);
+    color: var(--paper);
+    background: var(--ink);
+}
+
+.package-eyebrow {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 6px;
+    letter-spacing: .65px;
+    text-transform: uppercase;
+}
+
+.package-card--featured .package-eyebrow { color: var(--orange); }
+
+.package-card h3 {
+    margin: 0 0 7px;
+    font: 600 22px/1 var(--display);
+}
+
+.package-description {
+    min-height: 36px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 7px;
+    line-height: 1.55;
+}
+
+.package-card--featured .package-description { color: #c9c9c1; }
+
+.package-card ul {
+    display: grid;
+    gap: 8px;
+    margin: 11px 0 14px;
+    padding: 11px 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+}
+
+.package-card--featured ul { border-color: rgba(245, 243, 237, .18); }
+
+.package-card li { font-size: 7px; }
+
+.package-button {
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-inline: 11px;
+    color: #fff;
+    background: var(--ink);
+    font-size: 7px;
+}
+
+.package-card--featured .package-button {
+    color: var(--ink);
+    background: var(--orange);
+}
+
+.package-button span { font-size: 11px; }
+
+.site-footer {
+    padding-block: 26px 12px;
+    color: var(--paper);
+    background: var(--ink);
+}
+
+.footer-main {
+    min-height: 86px;
+    display: grid;
+    grid-template-columns: 1fr repeat(3, 110px);
+    gap: 28px;
+}
+
+.footer-brand .brand-name { font-size: 25px; }
+
+.footer-brand p {
+    margin: 9px 0 0;
+    color: #c5c6bf;
+    font-size: 8px;
+}
+
+.footer-column h2 {
+    margin: 0 0 10px;
+    color: #c5c6bf;
+    font-size: 6px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.footer-column a {
+    display: block;
+    width: fit-content;
+    margin-bottom: 7px;
+    font-size: 7px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid rgba(245, 243, 237, .08);
+    color: #a7a9a1;
+    font-size: 6px;
+}
+
+.legal-links { display: flex; gap: 28px; }
+
+@media (min-width: 1000px) {
+    .site-header { min-height: 70px; }
+    .header-button { min-height: 34px; padding-inline: 24px; }
+}
+
+@media (min-width: 1400px) {
+    .site-header { min-height: 88px; }
+    .brand-name { font-size: 34px; }
+    .brand-tag { font-size: 9px; }
+    .main-nav { gap: clamp(28px, 2.2vw, 42px); font-size: 11px; }
+    .main-nav a { padding-block: 10px; }
+    .header-actions { gap: 22px; }
+    .header-button { min-height: 42px; padding-inline: 26px; font-size: 10px; }
+
+    .about-intro { min-height: 190px; padding: 25px 40px; }
+    .about-intro h1 { padding-bottom: 20px; font-size: 72px; }
+    .about-intro h1::after { width: 60px; height: 3px; }
+    .about-intro p { font-size: 14px; }
+
+    .trainers-section { padding-block: 46px 52px; }
+    .section-heading { margin-bottom: 24px; }
+    .section-heading h2 { font-size: 54px; }
+    .section-heading p { font-size: 12px; }
+    .trainer-grid { gap: 30px; }
+    .trainer-card > img { aspect-ratio: 1.48; }
+    .trainer-title { margin-top: 14px; }
+    .trainer-title h3 { font-size: 28px; }
+    .trainer-title span { font-size: 9px; }
+    .trainer-card > p { margin-top: 11px; font-size: 11px; }
+
+    .training-types { padding-block: 50px 66px; }
+    .training-heading { margin-bottom: 30px; }
+    .training-heading h2 { font-size: 52px; }
+    .training-heading > p { width: 300px; font-size: 10px; }
+    .training-grid { gap: 30px; }
+    .training-type { padding-top: 18px; }
+    .training-number { margin-bottom: 12px; font-size: 50px; }
+    .training-type h3 { margin-bottom: 15px; font-size: 23px; }
+    .training-type > p:last-child { max-width: 350px; font-size: 10px; }
+
+    .packages-section { padding-block: 50px 62px; }
+    .packages-heading { margin-bottom: 28px; }
+    .packages-heading h2 { font-size: 54px; }
+    .package-grid { gap: 30px; }
+    .package-card { min-height: 270px; padding: 24px; }
+    .package-eyebrow { margin-bottom: 20px; font-size: 8px; }
+    .package-card h3 { margin-bottom: 10px; font-size: 31px; }
+    .package-description { min-height: 46px; font-size: 11px; }
+    .package-card ul { gap: 11px; margin-block: 16px 20px; padding-top: 15px; }
+    .package-card li { font-size: 10px; }
+    .package-button { min-height: 42px; padding-inline: 16px; font-size: 10px; }
+    .package-button span { font-size: 15px; }
+
+    .site-footer { padding-block: 36px 18px; }
+    .footer-main { min-height: 110px; grid-template-columns: 1fr repeat(3, 170px); gap: 40px; }
+    .footer-brand .brand-name { font-size: 34px; }
+    .footer-brand p { font-size: 12px; }
+    .footer-column h2 { margin-bottom: 14px; font-size: 9px; }
+    .footer-column a { margin-bottom: 10px; font-size: 11px; }
+    .footer-bottom { padding-top: 16px; font-size: 9px; }
+    .legal-links { gap: 40px; }
+}
+
+@media (max-width: 760px) {
+    .shell { width: min(100% - 32px, 620px); }
+    .site-header { min-height: 66px; flex-wrap: wrap; gap: 8px; padding-block: 12px; }
+    .main-nav { order: 3; width: 100%; justify-content: space-between; gap: 10px; }
+    .main-nav a { font-size: 7px; }
+    .header-actions { gap: 7px; }
+    .header-button { min-height: 28px; padding-inline: 10px; font-size: 7px; }
+
+    .about-intro { min-height: 130px; gap: 18px; padding: 18px; }
+    .about-intro h1 { font-size: clamp(38px, 8vw, 52px); }
+    .about-intro p { margin-right: 0; font-size: 8px; }
+    .section-heading h2 { font-size: 32px; }
+    .section-heading p { width: 48%; margin-right: 0; }
+    .trainer-grid { gap: 14px; }
+    .trainer-title h3 { font-size: 16px; }
+    .trainer-card > p { font-size: 7px; }
+    .training-heading h2 { font-size: 32px; }
+    .training-heading > p { width: 40%; margin-right: 0; }
+    .training-grid { gap: 14px; }
+    .training-type h3 { font-size: 14px; }
+    .packages-heading h2 { font-size: 32px; }
+    .package-grid { gap: 12px; }
+    .package-card { padding: 10px; }
+    .package-card h3 { font-size: 18px; }
+    .package-description { font-size: 7px; }
+    .package-card li { font-size: 6px; }
+    .footer-main { grid-template-columns: 1fr 1fr 1fr; gap: 20px 12px; }
+    .footer-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 540px) {
+    .header-actions .header-button--dark { display: none; }
+    .main-nav { overflow-x: auto; }
+    .main-nav a { flex-shrink: 0; }
+    .about-intro { align-items: flex-start; flex-direction: column; min-height: 0; }
+    .about-intro p br { display: none; }
+    .section-heading,
+    .training-heading { flex-direction: column; gap: 8px; }
+    .section-heading p,
+    .training-heading > p { width: auto; }
+    .trainer-grid,
+    .training-grid,
+    .package-grid { grid-template-columns: 1fr; gap: 20px; }
+    .trainer-card > img { aspect-ratio: 1.6; }
+    .trainer-title h3 { font-size: 21px; }
+    .trainer-card > p { max-width: none; font-size: 9px; }
+    .training-types { padding-block: 28px 34px; }
+    .training-type { padding-top: 12px; }
+    .training-number { font-size: 34px; }
+    .training-type h3 { font-size: 17px; }
+    .training-type > p:last-child { max-width: none; font-size: 8px; }
+    .packages-section { padding-block: 28px 34px; }
+    .package-card { min-height: 0; padding: 16px; }
+    .package-eyebrow { margin-bottom: 12px; }
+    .package-card h3 { font-size: 24px; }
+    .package-description { min-height: 0; font-size: 8px; }
+    .package-card ul { gap: 7px; margin-block: 10px 12px; padding-top: 10px; }
+    .package-card li { font-size: 8px; }
+    .package-button { min-height: 32px; font-size: 8px; }
+    .footer-main { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { gap: 12px; }
+    .legal-links { gap: 12px; }
+}
